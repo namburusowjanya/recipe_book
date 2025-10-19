@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Recipe Book</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  🍳 My Recipe Book
+  <div id="authSection">
+    <button id="loginBtn" onclick="window.location.href='login.html'">Login</button>
+    <button id="logoutBtn" onclick="logoutUser()" style="display:none;">Logout</button>
+  </div>
+</header>
+
+<div class="search-bar">
+  <input type="text" id="searchInput" placeholder="Search for a recipe...">
+</div>
+
+<div class="filter-bar" style="text-align:center; margin-bottom:20px;">
+  <label for="categoryFilter">Filter by Category: </label>
+  <select id="categoryFilter">
+    <option value="all">All</option>
+    <option value="veg">Veg</option>
+    <option value="nonveg">Non-Veg</option>
+  </select>
+</div>
+
+<div class="add-recipe" style="text-align:center;">
+  <button id="openAddFormBtn" onclick="openAddRecipeModal()" style="display:none;">➕ Add New Recipe</button>
+</div>
+
+<div class="recipes" id="recipeContainer"></div>
+<div class="modal" id="recipeModal">
+  <div class="modal-content">
+    <span class="close-btn" id="closeModal">&times;</span>
+    <h2 id="modalTitle"></h2>
+    <div class="ingredients">
+      <h4>Ingredients:</h4>
+      <ul id="modalIngredients"></ul>
+    </div>
+    <div class="instructions">
+      <h4>Instructions:</h4>
+      <p id="modalInstructions"></p>
+    </div>
+    <button id="modalVideoBtn" class="watch-btn" style="display:none;">🎥 Watch Video</button>
+  </div>
+</div>
+<div class="modal" id="addRecipeModal">
+  <div class="modal-content">
+    <span class="close-btn" id="closeAddModal">&times;</span>
+    <h2>Add New Recipe</h2>
+
+    <label>Recipe Name :</label>
+    <input type="text" id="newRecipeName" placeholder="Enter name">
+    <br><br>
+    <label>Description :</label>
+    <textarea id="newRecipeDesc" placeholder="Enter description"></textarea>
+    <br><br>
+    <label>Ingredients (comma separated) :</label>
+    <textarea id="newRecipeIngredients" placeholder="E.g. Rice, Chicken, Spices"></textarea>
+    <br><br>
+    <label>Instructions :</label>
+    <textarea id="newRecipeInstructions" placeholder="Enter instructions"></textarea>
+    <br><br>
+    <label>Video URL (optional) :</label>
+    <input type="text" id="newRecipeVideo" placeholder="https://youtube.com/...">
+    <br><br>
+    <label>Category :</label>
+    <select id="newRecipeCategory">
+      <option value="veg">Veg</option>
+      <option value="nonveg">Non-Veg</option>
+    </select>
+    <br><br>
+    <label>Image URL :</label>
+    <input type="text" id="newRecipeImage" placeholder="Enter image URL (https://...)">
+    <br><br>
+    <button id="saveRecipeBtn" onclick="addRecipe()">💾 Save Recipe</button>
+  </div>
+</div>
+<div id="editRecipeModal" class="modal">
+  <div class="modal-content">
+    <span id="closeEditModal" class="close">&times;</span>
+    <h2>Edit Recipe</h2>
+
+    <input type="hidden" id="editRecipeIndex">
+
+    <label>Name :</label>
+    <input type="text" id="editRecipeName">
+    <br><br>
+    <label>Description :</label>
+    <textarea id="editRecipeDesc"></textarea>
+    <br><br>
+    <label>Ingredients (comma separated) :</label>
+    <textarea id="editRecipeIngredients"></textarea>
+    <br><br>
+    <label>Instructions :</label>
+    <textarea id="editRecipeInstructions"></textarea>
+    <br><br>
+    <label>Video URL :</label>
+    <input type="text" id="editRecipeVideo">
+    <br><br>
+    <label>Category (veg / nonveg / dessert) :</label>
+    <input type="text" id="editRecipeCategory">
+    <br><br>
+    <label>Image URL :</label>
+    <input type="text" id="editRecipeImage">
+    <br><br>
+    <button onclick="saveEditedRecipe()">💾 Save Changes</button>
+  </div>
+</div>
+<div id="recipeModal" class="modal">
+  <div class="modal-content">
+    <span id="closeModal" class="close">&times;</span>
+    <h2 id="modalTitle"></h2>
+    <img id="modalImage" src="" alt="" class="modal-img">
+    <p id="modalDescription"></p>
+
+    <h3>Ingredients:</h3>
+    <ul id="modalIngredients"></ul>
+
+    <h3>Instructions:</h3>
+    <p id="modalInstructions"></p>
+
+    <button id="modalVideoBtn" class="watch-btn">🎥 Watch Video</button>
+  </div>
+</div>
+
+<footer>© 2025 My Recipe Book | Made with ❤️</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
